@@ -1,0 +1,46 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specificity Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="site-header">
+    <h1>Specificity Lab</h1>
+    <p>Testing CSS cascade and specificity.</p>
+  </header>
+
+  <main>
+
+    <section class="card featured">
+      <h2>Featured Card</h2>
+      <p class="description">This paragraph lives inside a featured card.</p>
+
+      <button class="button primary">Primary</button>
+      <button class="button secondary">Secondary</button>
+      <button class="button disabled">Disabled</button>
+    </section>
+
+    <section class="card">
+      <h2>Normal Card</h2>
+      <p class="description">This paragraph lives inside a normal card.</p>
+
+      <button class="button primary">Primary</button>
+    </section>
+
+    <section class="card">
+      <h2>Card With Image</h2>
+
+      <img src="https://via.placeholder.com/200" alt="Placeholder">
+
+      <p class="description">This card contains an image.</p>
+    </section>
+
+  </main>
+
+</body>
+</html>

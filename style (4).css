@@ -1,0 +1,96 @@
+/* =========================
+   BASIC SPECIFICITY
+========================= */
+
+p {
+  color: blue;
+}
+
+.card p {
+  color: red;
+}
+
+/* color red gets rendered because it has the specificity of (0,1,1)
+whilst color blue has specificty of (0,0,1)*/
+
+/* =========================
+   :is()
+========================= */
+
+.card :is(h2, p) {
+  font-family: Arial, sans-serif;
+}
+
+.card :is(.primary, .secondary) {
+  border: 3px solid green;
+}
+/* border green gets rendered as .card :is(.primary, .secondary) has a specificty of (0,2,0) whilst .card :is(h2, p) has a specificity of (0,1,1)*/
+
+/* =========================
+   :not()
+========================= */
+
+.button:not(.disabled) {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.button.disabled {
+  opacity: 0.5;
+}
+
+/*both have the same specificity of (0,2,0) so cascade decides hence opacity: 0.5; renders.*/
+
+/* =========================
+   :where()
+========================= */
+
+:where(.card p) {
+  margin-bottom: 30px;
+}
+
+.card p {
+  margin-bottom: 10px;
+}
+/* margin-bottom: 10px; gets rendered because :where() adds no specificty no matter the selector within it but .card p has a specificty of (0,1,1)*/
+
+/* =========================
+   :has()
+========================= */
+
+.card:has(img) {
+  border: 5px solid purple;
+}
+
+.card {
+  border: 2px solid black;
+}
+/*purple border gets rendered as .card:has(img) has specificty of (0,1,1) but .card has specificty of (0,1,0)*/
+
+/* =========================
+   NESTING
+========================= */
+
+.card {
+  & h2 {
+    color: orange;
+  }
+
+  & .description {
+    font-size: 18px;
+  }
+}
+/*in plain English this translates to h2 inside .card and it has the specificity of (0,1,1) and .description inside .card has specificty of (0,2,0) there is no conflict here so both renders.*/
+
+/* =========================
+   FINAL CONFLICT
+========================= */
+
+.card.featured p {
+  color: green;
+}
+
+.card p {
+  color: red;
+}
+/*color green gets rendered as .card.featured p has specificty of (0,2,1) whilst .card p has specificty of (0,1,1)*/
